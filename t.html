@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarGenZ | Luxury Automotive</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #000814;
+        color: white;
+        text-align: center;
+      }
+      header {
+        background: #001d3d;
+        padding: 25px;
+        border-bottom: 3px solid #ffc300;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+      header h1 {
+        color: #ffc300;
+        margin: 0;
+        letter-spacing: 5px;
+        font-weight: 900;
+      }
+      nav {
+        margin-top: 15px;
+      }
+      nav button {
+        background: transparent;
+        border: 1px solid #ffc300;
+        color: #ffc300;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        margin: 0 10px;
+        border-radius: 5px;
+        transition: 0.3s;
+      }
+      nav button:hover {
+        background: #ffc300;
+        color: #001d3d;
+      }
+      .container {
+        padding: 40px;
+        max-width: 1200px;
+        margin: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+      .card {
+        background: #001d3d;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: 0.4s;
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: #ffc300;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 2px solid #ffc300;
+        background-color: #111;
+        display: block;
+      }
+      .info {
+        padding: 15px;
+      }
+      .price {
+        color: #ffd60a;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+      #inquiry-page {
+        display: none;
+        padding: 60px 20px;
+      }
+      .form-box {
+        background: #001d3d;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 450px;
+        margin: auto;
+        border: 1px solid #ffc300;
+        text-align: left;
+      }
+      label {
+        color: #ffc300;
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 12px;
+        background: #000b1a;
+        border: 1px solid #003566;
+        color: white;
+        border-radius: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+        font-size: 1rem;
+      }
+      .submit-btn {
+        width: 100%;
+        padding: 18px;
+        background: #ffc300;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 30px;
+        border-radius: 8px;
+        color: #000814;
+      }
+      .submit-btn:hover {
+        background: #ffd60a;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>CARGENZ</h1>
+      <nav>
+        <button onclick="showPage('cars')">10 SUPER CARS</button>
+        <button onclick="showPage('motors')">10 MOTORS</button>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div id="cars-page" class="grid">
+        <div class="card" onclick="openForm('Bugatti Chiron')">
+          <img src="https://loremflickr.com/600/400/bugatti,car" />
+          <div class="info">
+            <h3>Bugatti Chiron</h3>
+            <p class="price">$3,800,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Lamborghini Revuelto')">
+          <img src="https://loremflickr.com/600/400/lamborghini,car" />
+          <div class="info">
+            <h3>Lamborghini Revuelto</h3>
+            <p class="price">$608,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Ferrari SF90')">
+          <img src="https://loremflickr.com/600/400/ferrari,car" />
+          <div class="info">
+            <h3>Ferrari SF90</h3>
+            <p class="price">$524,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('McLaren 750S')">
+          <img src="https://loremflickr.com/600/400/mclaren,car" />
+          <div class="info">
+            <h3>McLaren 750S</h3>
+            <p class="price">$324,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Porsche 911 GT3')">
+          <img src="https://loremflickr.com/600/400/porsche,911" />
+          <div class="info">
+            <h3>Porsche 911 GT3</h3>
+            <p class="price">$223,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Aston Martin')">
+          <img src="https://loremflickr.com/600/400/astonmartin,car" />
+          <div class="info">
+            <h3>Aston Martin</h3>
+            <p class="price">$190,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Koenigsegg Jesko')">
+          <img src="https://loremflickr.com/600/400/koenigsegg,hypercar" />
+          <div class="info">
+            <h3>Koenigsegg Jesko</h3>
+            <p class="price">$3,000,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Pagani Huayra')">
+          <img src="https://loremflickr.com/600/400/pagani,car" />
+          <div class="info">
+            <h3>Pagani Huayra</h3>
+            <p class="price">$3,400,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Rimac Nevera')">
+          <img src="https://loremflickr.com/600/400/rimac,nevera" />
+          <div class="info">
+            <h3>Rimac Nevera</h3>
+            <p class="price">$2,400,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Maserati MC20')">
+          <img src="https://loremflickr.com/600/400/maserati,mc20" />
+          <div class="info">
+            <h3>Maserati MC20</h3>
+            <p class="price">$212,000</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="motors-page" class="grid" style="display: none">
+        <div class="card" onclick="openForm('Ducati Panigale')">
+          <img src="https://loremflickr.com/600/400/ducati,motorcycle" />
+          <div class="info">
+            <h3>Ducati Panigale</h3>
+            <p class="price">$45,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('BMW S1000RR')">
+          <img src="https://loremflickr.com/600/400/bmw,motorcycle" />
+          <div class="info">
+            <h3>BMW S1000RR</h3>
+            <p class="price">$25,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Kawasaki Ninja H2R')">
+          <img src="https://loremflickr.com/600/400/kawasaki,h2r" />
+          <div class="info">
+            <h3>Kawasaki Ninja H2R</h3>
+            <p class="price">$58,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Yamaha R1M')">
+          <img src="https://loremflickr.com/600/400/yamaha,r1" />
+          <div class="info">
+            <h3>Yamaha R1M</h3>
+            <p class="price">$27,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Harley CVO')">
+          <img src="https://loremflickr.com/600/400/harleydavidson,bike" />
+          <div class="info">
+            <h3>Harley CVO</h3>
+            <p class="price">$44,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Suzuki Hayabusa')">
+          <img src="https://loremflickr.com/600/400/suzuki,hayabusa" />
+          <div class="info">
+            <h3>Suzuki Hayabusa</h3>
+            <p class="price">$19,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('MV Agusta F4')">
+          <img src="https://loremflickr.com/600/400/mvagusta,bike" />
+          <div class="info">
+            <h3>MV Agusta F4</h3>
+            <p class="price">$35,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Aprilia RSV4')">
+          <img src="https://loremflickr.com/600/400/aprilia,motorcycle" />
+          <div class="info">
+            <h3>Aprilia RSV4</h3>
+            <p class="price">$26,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Triumph Rocket 3')">
+          <img src="https://loremflickr.com/600/400/triumph,motorcycle" />
+          <div class="info">
+            <h3>Triumph Rocket 3</h3>
+            <p class="price">$24,000</p>
+          </div>
+        </div>
+        <div class="card" onclick="openForm('Indian Challenger')">
+          <img src="https://loremflickr.com/600/400/indian,motorcycle" />
+          <div class="info">
+            <h3>Indian Challenger</h3>
+            <p class="price">$32,000</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="inquiry-page">
+        <div class="form-box">
+          <h2 id="form-title" style="color: #ffc300; margin-top: 0">
+            Request Pricing
+          </h2>
+          <label>Choose Your Country</label>
+          <select id="country">
+            <option value="">-- Please Select --</option>
+            <option>Cambodia</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>UAE</option>
+            <option>Germany</option>
+            <option>Thailand</option>
+            <option>Japan</option>
+          </select>
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="Your Name" />
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+855 ..." />
+
+          <button class="submit-btn" onclick="submitInquiry()">
+            SUBMIT INQUIRY
+          </button>
+
+          <br /><br />
+          <center>
+            <a
+              href="#"
+              onclick="showPage('cars')"
+              style="color: #ffc300; text-decoration: none"
+              >Cancel</a
+            >
+          </center>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showPage(page) {
+        document.getElementById("cars-page").style.display =
+          page === "cars" ? "grid" : "none";
+        document.getElementById("motors-page").style.display =
+          page === "motors" ? "grid" : "none";
+        document.getElementById("inquiry-page").style.display = "none";
+        window.scrollTo(0, 0);
+      }
+
+      function openForm(name) {
+        document.getElementById("cars-page").style.display = "none";
+        document.getElementById("motors-page").style.display = "none";
+        document.getElementById("inquiry-page").style.display = "block";
+        document.getElementById("form-title").innerText = "Inquiry: " + name;
+        window.scrollTo(0, 0);
+      }
+
+      // ADDED THIS FUNCTION BACK
+      async function submitInquiry() {
+        const data = {
+          vehicle: document
+            .getElementById("form-title")
+            .innerText.replace("Inquiry: ", ""),
+          country: document.getElementById("country").value,
+          fullName: document.getElementById("fullName").value,
+          phone: document.getElementById("phone").value,
+        };
+
+        if (!data.country || !data.fullName || !data.phone) {
+          alert("Please fill in all fields!");
+          return;
+        }
+
+        try {
+          const response = await fetch("http://localhost:5000/api/inquiry", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          if (response.ok) {
+            alert("Sent! We will call you soon.");
+            showPage("cars");
+          } else {
+            alert("Failed to send. Check server.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert(
+            "Server is not running! Make sure to run 'node server.js' first.",
+          );
+        }
+      }
+    </script>
+  </body>
+</html>
